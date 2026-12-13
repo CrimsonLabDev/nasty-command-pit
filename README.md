@@ -8,6 +8,10 @@ Register and rename apps in the UI. The list is saved on disk and still launches
 
 ![Nasty Command Pit](screenshots/nasty-command-pit-001.png)
 
+On Windows 11, in the browser:
+
+![Nasty Command Pit on Windows](screenshots/nasty-command-pit-windows.png)
+
 ## Features
 
 - One-click **Run** for whitelisted commands (`subprocess`, never a shell)
