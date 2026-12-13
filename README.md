@@ -26,7 +26,7 @@ Register and rename apps in the UI. The list is saved on disk and still launches
 
 | Item | Notes |
 |------|--------|
-| OS | Linux |
+| OS | Windows, macOS, or Linux |
 | Python | 3.10+ |
 | Browser | Any modern browser on this machine |
 
@@ -44,7 +44,17 @@ cp commands.example.json commands.json
 python server.py
 ```
 
-Open `http://127.0.0.1:7421/`.
+Windows:
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate
+py -3 -m pip install -r requirements.txt
+copy commands.example.json commands.json
+py -3 server.py
+```
+
+Open `http://127.0.0.1:7421/`. The commands you register are whatever that operating system can run. A Linux `systemctl` line does not run on Windows.
 
 Restart the process after pulling this repo. A server that is already running keeps the old Python routes until it starts again. Then refresh the browser.
 
