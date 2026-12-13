@@ -33,7 +33,7 @@ Register and rename apps in the UI. The list is saved on disk and still launches
 ## Quick start
 
 ```bash
-git clone git@github.com:ExtremelyLewdSaints/nasty-command-pit.git
+git clone git@github.com:CrimsonLabDev/nasty-command-pit.git
 cd nasty-command-pit
 
 python3 -m venv .venv
@@ -60,4 +60,4 @@ VESPER_LAUNCHER_PORT=7421 python server.py
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 CrimsonLabDev with assistance from Grok (xSI).
