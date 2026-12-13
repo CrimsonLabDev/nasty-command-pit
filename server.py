@@ -9,6 +9,7 @@ import os
 import re
 import shlex
 import subprocess
+import tempfile
 import threading
 from pathlib import Path
 from typing import Any
@@ -302,9 +303,9 @@ def run_env() -> dict[str, str]:
     env = os.environ.copy()
     home_bin = str(Path.home() / "bin")
     path = env.get("PATH", "")
-    parts = path.split(":") if path else []
+    parts = path.split(os.pathsep) if path else []
     if home_bin not in parts:
-        env["PATH"] = f"{home_bin}:{path}" if path else home_bin
+        env["PATH"] = f"{home_bin}{os.pathsep}{path}" if path else home_bin
     return env
 
 
@@ -513,7 +514,7 @@ def run_command(body: RunRequest) -> RunResponse:
 
     # Long-running apps (GUI / servers): start detached, do not wait.
     if detach:
-        log_path = Path(f"/tmp/vesper-launcher-{body.command_id}.log")
+        log_path = Path(tempfile.gettempdir()) / f"vesper-launcher-{body.command_id}.log"
         logger.info(
             "Detaching command_id=%s argv=%s cwd=%s log=%s",
             body.command_id,

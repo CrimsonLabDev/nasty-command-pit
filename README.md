@@ -54,7 +54,7 @@ copy commands.example.json commands.json
 py -3 server.py
 ```
 
-Open `http://127.0.0.1:7421/`. The commands you register are whatever that operating system can run. A Linux `systemctl` line does not run on Windows.
+Open `http://127.0.0.1:7421/`. The commands you register are whatever that operating system can run. A Linux `systemctl` line does not run on Windows. The sample file includes one echo for macOS and Linux, and one that calls `cmd.exe` for Windows.
 
 Restart the process after pulling this repo. A server that is already running keeps the old Python routes until it starts again. Then refresh the browser.
 

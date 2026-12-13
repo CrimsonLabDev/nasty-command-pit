@@ -7,8 +7,15 @@
         {
           "id": "example-echo",
           "label": "Example echo",
-          "description": "Sample whitelist entry. Copy this file to commands.json and replace it.",
+          "description": "Sample for macOS and Linux. echo is a program there. Copy this file to commands.json and replace it.",
           "command": ["echo", "hello from Nasty Command Pit"],
+          "cwd": null
+        },
+        {
+          "id": "example-echo-windows",
+          "label": "Example echo (Windows)",
+          "description": "Sample for Windows. echo is a cmd builtin, so this calls cmd.exe.",
+          "command": ["cmd", "/c", "echo", "hello from Nasty Command Pit"],
           "cwd": null
         }
       ]
