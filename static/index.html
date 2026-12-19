@@ -7,7 +7,7 @@
   <link rel="icon" href="/static/favicon.svg?v=ncp2" type="image/svg+xml">
   <link rel="icon" href="/static/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
-  <link rel="stylesheet" href="/static/style.css?v=ncp8">
+  <link rel="stylesheet" href="/static/style.css?v=ncp9">
 </head>
 <body>
   <div class="app">
@@ -171,6 +171,11 @@
         </div>
       </form>
     </div>
+  <div id="update-banner" class="update-banner" hidden>
+    <p>A new version (<span data-update-version></span>) is now available. <a data-update-link href="" target="_blank" rel="noopener noreferrer">Update</a> for the latest features and improvements.</p>
+    <button type="button" data-update-close aria-label="Dismiss">×</button>
+  </div>
   <script src="/static/app.js?v=ncp8"></script>
+  <script src="/static/update-banner.js?v=ncp9"></script>
 </body>
 </html>

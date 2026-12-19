@@ -17,6 +17,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from update_notice import update_status
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ _ID_SAFE = re.compile(r"[^a-z0-9]+")
 
 app = FastAPI(
     title="Nasty Command Pit",
-    version="0.3.0",
+    version="0.3.1",
     description="Local GUI for whitelisted Vesper commands (Nasty Command Pit)",
 )
 
@@ -643,6 +644,15 @@ def run_command(body: RunRequest) -> RunResponse:
         open_url=open_url if ok else None,
         open_delay_ms=open_delay_ms if ok else 0,
     )
+
+
+APP_VERSION = "0.3.1"
+GITHUB_REPO = "CrimsonLabDev/nasty-command-pit"
+
+
+@app.get("/api/update")
+def api_update() -> dict:
+    return update_status(APP_VERSION, GITHUB_REPO)
 
 
 @app.get("/")
